@@ -1,0 +1,284 @@
+/* Reset e Base */
+:root {
+  --primary-color: #4361ee;
+  --secondary-color: #3f37c9;
+  --accent-color: #4895ef;
+  --light-color: #f8f9fa;
+  --dark-color: #212529;
+  --success-color: #4cc9f0;
+  --danger-color: #f72585;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f5f7fa;
+  color: var(--dark-color);
+  line-height: 1.6;
+}
+
+/* Navbar */
+#navbar {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--box-shadow);
+}
+
+#navbar h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+#navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+}
+
+#navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--border-radius);
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+#navbar a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1.5rem;
+}
+
+/* Títulos */
+h1 {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Formulário */
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+.form-control {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+  color: var(--dark-color);
+  font-size: 0.9rem;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  transition: border 0.3s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input[type="submit"] {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.9rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 100%;
+}
+
+input[type="submit"]:hover {
+  background-color: var(--secondary-color);
+}
+
+/* Lista de Tasks Compacta */
+.task-list {
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 0.5rem;
+  margin-top: 1.5rem;
+  list-style: none;
+}
+
+.task-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  min-height: 40px;
+}
+
+.task-list li:last-child {
+  border-bottom: none;
+}
+
+.task-list li:hover {
+  background-color: rgba(67, 97, 238, 0.03);
+}
+
+.task-list .title {
+  color: var(--dark-color);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  flex-grow: 1;
+  padding: 0.2rem 0;
+}
+
+.task-list .title:hover {
+  color: var(--primary-color);
+}
+
+.actions {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.actions a,
+.actions button {
+  color: #6c757d;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.actions a:hover,
+.actions button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.actions a:first-child:hover,
+.actions button:first-child:hover {
+  color: var(--success-color);
+}
+
+.actions a:nth-child(2):hover {
+  color: var(--accent-color);
+}
+
+.actions a:last-child:hover,
+.actions button:last-child:hover {
+  color: var(--danger-color);
+}
+
+.actions i {
+  font-size: 0.9rem;
+}
+
+/* Tarefa concluída */
+.task-list li.done {
+  background-color: rgba(76, 201, 240, 0.05);
+  position: relative;
+  padding-left: 1rem;
+}
+
+.task-list li.done::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--success-color);
+  border-radius: 0 2px 2px 0;
+}
+
+.task-list li.done .title {
+  color: #6c757d;
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+/* Checkbox estilizado */
+.check-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bi-check2 {
+  color: #adb5bd;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  padding: 3px;
+  border-radius: 50%;
+  border: 1px solid #dee2e6;
+}
+
+.bi-check2.checked {
+  color: white;
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+  transform: scale(1.05);
+}
+
+.bi-check2:hover {
+  color: var(--success-color);
+  border-color: var(--success-color);
+}
+
+/* Efeitos de transição */
+.task-list li,
+.actions a,
+.actions button,
+.bi-check2 {
+  transition: all 0.2s ease;
+}
